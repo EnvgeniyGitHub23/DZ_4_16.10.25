@@ -48,28 +48,29 @@ public class Main {
         System.out.println("\n************************************************");
 
         Telephones myTelBook = new Telephones();
-        myTelBook.get("Петров");
-        myTelBook.add("Иванов", "812-123456");
-        myTelBook.get("Иванов");
 
-        myTelBook.map.forEach((lastName, list) -> {
-                    System.out.println(lastName + ": ");
-                    list.forEach((tel) -> System.out.println(tel));
-                }
-        );
+        myTelBook.get("Иванов"); // книга пока пустая
 
-        myTelBook.add("Иванов", "812-654321");
-        myTelBook.map.forEach((lastName, list) -> {
-                    System.out.println(lastName + ": ");
-                    list.forEach((tel) -> System.out.println(tel));
-                }
-        );
-        myTelBook.add("Иванов", "812-123456");
-        myTelBook.map.forEach((lastName, list) -> {
-                    System.out.println(lastName + ": ");
-                    list.forEach((tel) -> System.out.println(tel));
-                }
-        );
+        myTelBook.add("Иванов", "812-123456");  // добавляем Иванова
+        myTelBook.add("Петров", "555-5555555"); // добавляем Петрова
+
+        myTelBook.printAll(); // выводим всю книгу
+
+        myTelBook.add("Иванов", "812-654321"); // добавляем второй номер к Иванову
+        myTelBook.printAll(); // выводим всю книгу
+
+        // проверяем есть ли запись Иванов
+        if(myTelBook.checkEntry("Иванов")) {
+            System.out.println("Такая запись есть");
+        } else {
+            System.out.println("Такой записи нет");
+        }
+
+        // Ищем Иванова
+        System.out.println("Иванов:\n" + myTelBook.get("Иванов"));
+
+        // Ищем Сидорова (нет такого)
+        System.out.println("Сидоров:\n" + myTelBook.get("Сидоров"));
 
     }
 }
