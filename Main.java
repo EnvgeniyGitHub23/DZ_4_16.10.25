@@ -26,7 +26,7 @@ public class Main {
         HashMap<String, Integer> map = new HashMap<>();
 
         for (String word : array) {
-            if(map.containsKey(word)) { // если такое слово уже есть, то кладем его же, но со сзначением +1
+            if (map.containsKey(word)) { // если такое слово уже есть, то кладем его же, но со сзначением +1
                 map.put(word, map.get(word) + 1);
             } else {
                 map.put(word, 1);       // если такого слова нет, то кладем его со значениме 1
@@ -34,11 +34,11 @@ public class Main {
         }
 
         System.out.println("Слова с указанием количество их повторений:");
-        map.forEach((word, count) ->System.out.println(word + ": " + count));
+        map.forEach((word, count) -> System.out.println(word + ": " + count));
 
         System.out.println("\nCлова, которе в исходном массиве встречаются только один раз:");
         map.forEach((word, value) -> {
-            if(value == 1) {
+            if (value == 1) {
                 System.out.println(word);
             }
         });
@@ -50,8 +50,26 @@ public class Main {
         Telephones myTelBook = new Telephones();
         myTelBook.get("Петров");
         myTelBook.add("Иванов", "812-123456");
+        myTelBook.get("Иванов");
 
-        System.out.println(myTelBook.get("Иванов"));
+        myTelBook.map.forEach((lastName, list) -> {
+                    System.out.println(lastName + ": ");
+                    list.forEach((tel) -> System.out.println(tel));
+                }
+        );
+
+        myTelBook.add("Иванов", "812-654321");
+        myTelBook.map.forEach((lastName, list) -> {
+                    System.out.println(lastName + ": ");
+                    list.forEach((tel) -> System.out.println(tel));
+                }
+        );
+        myTelBook.add("Иванов", "812-123456");
+        myTelBook.map.forEach((lastName, list) -> {
+                    System.out.println(lastName + ": ");
+                    list.forEach((tel) -> System.out.println(tel));
+                }
+        );
 
     }
 }
